@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Design tokens from PlantCare-AI.figcraft */
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #f5f9f0;
+  --color-ink: #0e1a12;
+  --color-muted: #56645a;
+  --color-faint: #8a968d;
+  --color-line: #e2eadb;
+  --color-field: #d3decb;
+  --color-lime: #8cc63f;
+  --color-lime-soft: #eef6e2;
+  --color-lime-border: #d6e9bd;
+  --color-leaf: #2f6b1f;
+  --color-dark: #0d1f15;
+  --color-dark-2: #2a5a2c;
+  --color-sage: #a9bcaf;
+  --color-danger: #a3271b;
+  --color-danger-soft: #fdecea;
+  --color-danger-border: #f2c4be;
+  --color-warn: #8a5a0c;
+  --color-warn-soft: #fff1dc;
+}
+
+/* Popups stop Lenis, whose CSS sets overflow: clip and drops the scrollbar: the page behind jumped 17px.
+   Keep the gutter reserved and use hidden (which respects scrollbar-gutter) instead of clip. */
+html { scrollbar-gutter: stable; }
+html.lenis.lenis-stopped:not(.lenis-autoToggle) { overflow: hidden; }
+
+@layer base {
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-lime; }
+}
+
+@layer components {
+  .card { @apply rounded-[18px] border border-line bg-white; }
+  .btn-dark { @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-dark px-5 text-sm font-semibold text-white transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0; }
+  .btn-ghost { @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-field bg-white px-5 text-sm font-semibold text-ink transition hover:-translate-y-px; }
+  .btn-lime { @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-lime px-5 text-sm font-semibold text-dark transition hover:-translate-y-px; }
+  .btn-danger { @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-danger-border bg-white px-5 text-sm font-semibold text-danger transition hover:bg-danger-soft; }
+  .input { @apply h-12 w-full rounded-xl border border-field bg-white px-4 text-[15px] text-ink outline-none placeholder:text-faint focus:border-lime focus:ring-4 focus:ring-lime/20; }
+  .tag { @apply text-xs font-semibold tracking-[.06em] text-leaf uppercase; }
+  .pill-sick { @apply inline-flex min-w-16 justify-center rounded-full bg-danger-soft px-2.5 py-0.5 text-xs font-semibold text-danger; }
+  .pill-ok { @apply inline-flex min-w-16 justify-center rounded-full bg-lime-soft px-2.5 py-0.5 text-xs font-semibold text-leaf; }
+  .chip { @apply inline-flex h-10 cursor-pointer items-center rounded-full border border-line bg-white px-4 text-[13px] font-medium text-ink; }
+  .chip-active { @apply inline-flex h-10 cursor-pointer items-center rounded-full bg-dark px-4 text-[13px] font-semibold text-white; }
+}
+
+@keyframes scan { 0%, 100% { transform: translateY(8%); } 50% { transform: translateY(88%); } }
+.scan-beam { animation: scan 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scan-beam { animation: none; transform: translateY(50%); } }
