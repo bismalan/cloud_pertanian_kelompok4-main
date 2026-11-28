@@ -6,7 +6,7 @@ import AppLayout from '../components/AppLayout.vue'
 import DetectionModal from '../components/DetectionModal.vue'
 import Icon from '../components/Icon.vue'
 import LeafThumb from '../components/LeafThumb.vue'
-import { detections, user } from '../data'
+import { detections } from '../data'
 import { countUp, reduce } from '../motion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,13 +43,14 @@ const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'nu
   <AppLayout active="dashboard">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-3xl font-bold">Halo, {{ user.name.split(' ')[0] }}</h1>
-        <p class="mt-1 text-[15px] text-muted">Cek kesehatan tanamanmu hari ini.</p>
+        <h1 class="text-3xl font-bold">Selamat datang, Tamu</h1>
+        <p class="mt-1 text-[15px] text-muted">Mode Tamu · Cek kesehatan tanamanmu hari ini. Riwayat tersimpan di browser ini.</p>
       </div>
       <span class="rounded-[10px] border border-line bg-white px-3.5 py-2 text-[13px] font-medium">{{ today }}</span>
     </div>
 
     <div ref="root" class="flex flex-1 flex-col gap-6">
+    <p class="rounded-xl border border-lime-border bg-lime-soft px-4 py-3 text-sm text-leaf">Angka dan daftar di dashboard ini adalah contoh tampilan. Hasil analisismu ada di Riwayat Deteksi pada browser ini.</p>
     <div class="grid grid-cols-2 gap-5 xl:grid-cols-4">
       <div v-for="s in stats" :key="s.label" class="card flex flex-col gap-1.5 p-5">
         <p class="text-sm text-muted">{{ s.label }}</p>

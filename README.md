@@ -9,6 +9,12 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di dist/
 ```
 
+## Mode tamu
+
+PlantCare AI saat ini digunakan tanpa akun. Dari halaman utama pilih **Mulai sebagai Tamu**, lalu gunakan Deteksi Tanaman. Foto dan hasil analisis tersimpan di IndexedDB browser yang dipakai; riwayat tidak tersinkron ke browser, perangkat, atau VM lain. Jangan menghapus data browser bila ingin mempertahankan riwayat.
+
+Alamat lama `/masuk`, `/daftar`, `/lupa-sandi`, `/profil`, dan `/admin` diarahkan ke dashboard tamu. Dashboard dan pratinjau pada halaman utama masih menampilkan data contoh; hasil analisis nyata ada di `/riwayat`.
+
 ## Analisis foto dengan Gemini (lokal)
 
 1. Salin `.env.example` menjadi `.env`, lalu isi `GEMINI_API_KEY` dengan key dari Google AI Studio. Jangan unggah `.env` ke Git atau menaruh key di variabel `VITE_`.
@@ -22,18 +28,14 @@ Backend mencoba `gemini-3-flash-preview`, lalu `gemini-4-hydrogen` bila Flash se
 | Route | Layar di desain |
 |---|---|
 | `/` | Landing page |
-| `/masuk`, `/daftar`, `/lupa-sandi` | 01 Login, 02 Registrasi, 12 Lupa Kata Sandi |
+| `/masuk`, `/daftar`, `/lupa-sandi` | Alamat lama, dialihkan ke dashboard tamu |
 | `/dashboard` | 03 Dashboard (+ 14 Panel Notifikasi lewat ikon lonceng) |
 | `/deteksi` | 04 Deteksi, 11 Foto Kurang Jelas (foto < 800 px) |
 | `/hasil/terbaru` | Hasil analisis Gemini dari foto yang baru diunggah |
 | `/hasil/:id` | 05 Hasil Deteksi, 10 Hasil Sehat (`/hasil/23`) |
 | `/riwayat`, `/riwayat/:id` | Riwayat hasil Gemini yang disimpan di browser dan detailnya |
 | `/penyakit`, `/penyakit/:slug` | 07 Info Penyakit, 09 Detail Info Penyakit |
-| `/profil` | 13 Profil & Pengaturan |
-| `/admin` | Admin: Ringkasan sistem |
-| `/admin/pengguna` | Admin: Kelola pengguna |
-| `/admin/penyakit` | Admin: Data penyakit (tambah, detail, edit, hapus lewat popup) |
-| `/admin/penyakit/baru`, `/admin/penyakit/:slug` | Admin: form penyakit sebagai halaman (cadangan, tombolnya sudah pindah ke popup) |
+| `/profil`, `/admin/*` | Alamat lama, dialihkan ke dashboard tamu |
 
 ## Dokumentasi & Spesifikasi
 - [Panduan Implementasi Autentikasi (Manual & Google OAuth)](docs/development/PANDUAN_IMPLEMENTASI_AUTENTIKASI.md) — Alur teknis, setup GCP, REST API, router guards, dan integrasi Vue 3.
@@ -42,14 +44,14 @@ Backend mencoba `gemini-3-flash-preview`, lalu `gemini-4-hydrogen` bila Flash se
 ## Struktur
 
 - `src/style.css`: token warna/font dari desain (`@theme`) dan kelas dasar (`card`, `btn-*`, `input`, `pill-*`).
-- `src/data.js`: data contoh (deteksi, penyakit, notifikasi, pengguna admin). `diseases` bersifat reaktif, jadi edit admin langsung tampil di halaman pengguna. Ganti dengan panggilan API ke cloud server.
+- `src/data.js`: data contoh (deteksi, penyakit, notifikasi). Dashboard dan pratinjau halaman utama menggunakan data contoh.
 - `src/motion.js`: `reveal`/`v-reveal` (muncul saat discroll), `countUp` (angka menghitung naik, GSAP), flag `reduce` (prefers-reduced-motion).
 - `src/confirm.js`: `await confirmDialog({ title, message })` untuk konfirmasi hapus; dirender oleh `ConfirmDialog` di `App.vue`.
 - `src/components/`:
-  - Layout: `AppLayout` (sidebar + topbar + notifikasi; prop `admin` untuk menu admin), `AuthLayout`, `Logo`, `Icon`, `LeafArt`, `LeafThumb`.
+  - Layout: `AppLayout` (sidebar + topbar + notifikasi), `Logo`, `Icon`, `LeafArt`, `LeafThumb`.
   - Popup: `AdminModal` (popup dasar: motion, Lenis sendiri, GSAP untuk tinggi & isi, Esc, fokus), `DetectionModal` (detail deteksi pengguna), `ConfirmDialog`.
   - Konten bersama: `ResultDetails` (info + rekomendasi hasil deteksi), `DiseaseDetails` (isi info penyakit), `DiseaseForm` (form tambah/edit penyakit), `Dropdown`, `CameraCapture` (kamera live di HP).
-- `src/pages/`: satu file per halaman, `src/pages/admin/` untuk panel admin.
+- `src/pages/`: satu file per halaman aktif; `src/pages/admin/` berisi prototipe lama yang tidak dirutekan dalam mode tamu.
 
 ## Sudah dikerjakan
 
@@ -59,9 +61,9 @@ Backend mencoba `gemini-3-flash-preview`, lalu `gemini-4-hydrogen` bila Flash se
 - Dashboard & Riwayat: detail deteksi dibuka sebagai popup (`DetectionModal`); "Baca selengkapnya" mengganti isi popup menjadi info penyakit (tidak menumpuk). Di Riwayat, popup punya tombol Unduh & Hapus.
 - Info Penyakit: kartu membuka popup detail penyakit; penyakit serupa berpindah di dalam popup dengan tombol kembali. Filter tanaman beranimasi.
 - Deteksi di HP: kamera live langsung terbuka (jepret, ganti kamera depan/belakang, upload dari galeri). Bila kamera tidak bisa dipakai (izin ditolak, tanpa https, dll.) otomatis kembali ke unggah biasa dengan pesan penyebabnya.
-- Konfirmasi hapus memakai popup sendiri (bukan `confirm()` browser) untuk riwayat, hasil deteksi, akun.
+- Konfirmasi hapus memakai popup sendiri (bukan `confirm()` browser) untuk riwayat dan hasil deteksi.
 
-**Admin**
+**Prototipe admin (tidak aktif dalam mode tamu)**
 - Ringkasan: kartu statistik (count-up), grafik 7 hari & penyakit terbanyak (GSAP + ScrollTrigger), tabel deteksi terbaru dengan popup detail → hasil lengkap → info penyakit.
 - Pengguna: cari, filter aktif/nonaktif, sakelar status, popup edit akun, hapus dengan konfirmasi.
 - Data Penyakit: popup tambah, detail, edit (termasuk unggah gambar, validasi, ringkasan halaman hasil) dan hapus dengan konfirmasi. Isi form sama dengan yang tampil di Info Penyakit pengguna.
@@ -75,8 +77,7 @@ Backend mencoba `gemini-3-flash-preview`, lalu `gemini-4-hydrogen` bila Flash se
 ## Belum dikerjakan
 
 **Backend (cari komentar `shortcut:` di kode)**
-- Autentikasi: login/daftar langsung masuk tanpa cek akun, lupa sandi tidak mengirim email.
-- `/admin` belum dijaga peran (role); siapa pun bisa membukanya (`src/router.js`).
+- Aplikasi berjalan dalam mode tamu. Tidak ada akun atau panel admin aktif.
 - Analisis foto dengan Gemini tersedia bila backend `npm run api` berjalan dan `GEMINI_API_KEY` diatur. Hasil nyata tersimpan di browser dan tampil di `/riwayat/:id`; halaman `/hasil/24` masih contoh tampilan dengan data statis.
 - Semua simpan/edit/hapus (riwayat, profil, pengguna, penyakit, gambar penyakit) hanya di memori dan hilang saat halaman di-refresh.
 - "Unduh PDF" di detail riwayat memakai print browser; "Unduh" di Riwayat menghasilkan file `.txt` sederhana.
@@ -91,7 +92,7 @@ Backend mencoba `gemini-3-flash-preview`, lalu `gemini-4-hydrogen` bila Flash se
 - Kamera live di HP sungguhan butuh https: saat development hanya jalan di `localhost`; di HP perlu deploy ke hosting https (atau pasang `@vitejs/plugin-basic-ssl` sementara).
 - Tampilan tablet belum dicek (yang dicek: 390 px dan 1280 px).
 - Setelah menghapus dari dalam popup, fokus keyboard jatuh ke `<body>` karena baris pembukanya sudah hilang.
-- Halaman form `/admin/penyakit/baru` masih ada walau tombolnya sudah jadi popup; bisa dihapus beserta route-nya.
+- File prototipe admin masih ada di repo, tetapi route `/admin/*` dialihkan ke dashboard tamu.
 - Komponen `AdminModal` juga dipakai di sisi pengguna; namanya bisa diganti (mis. `AppModal`).
 - Belum ada test otomatis.
 
@@ -116,6 +117,8 @@ Tiap VM:  :80   nginx → aplikasi PlantCare (hasil npm run build)
           :8080 code-server → editor + terminal di browser (login password)
 HP/laptop lain (Wi-Fi sama) → http://<IP-VM>:8080  dan  http://<IP-VM>
 ```
+
+Rencana nginx di atas baru melayani frontend. Deteksi foto nyata juga memerlukan proses Node API (`npm run api`) dan proxy `/api` ke `127.0.0.1:3001` pada tiap VM; tanpa itu halaman deteksi akan gagal menghubungi Gemini. Proses API membutuhkan `GEMINI_API_KEY` di VM. Mode tamu tidak menambah layanan akun atau database.
 
 ### Langkah
 

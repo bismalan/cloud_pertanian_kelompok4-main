@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import Icon from './Icon.vue'
 import Logo from './Logo.vue'
-import { user, notifications } from '../data'
+import { notifications } from '../data'
 import { motion, AnimatePresence } from 'motion-v'
 import { reveal, reduce } from '../motion'
 
@@ -74,17 +74,13 @@ const notifIcon = {
         <p class="text-sm font-semibold">Tips foto</p>
         <p class="mt-1 text-[13px] leading-5 text-muted">Satu daun, cahaya terang, latar polos agar hasil lebih akurat.</p>
       </div>
-      <RouterLink
-        to="/profil"
-        class="mt-1.5 flex items-center gap-3 rounded-xl border-t border-line px-2 pt-4"
-        :class="active === 'profil' && 'border-t-0 bg-lime-soft py-3'"
-      >
-        <span class="grid size-9.5 place-items-center rounded-full bg-lime text-sm font-bold text-dark">{{ user.initials }}</span>
+      <div class="mt-1.5 flex items-center gap-3 rounded-xl border-t border-line px-2 pt-4">
+        <span class="grid size-9.5 place-items-center rounded-full bg-lime text-sm font-bold text-dark">T</span>
         <span>
-          <span class="block text-sm font-semibold">{{ user.name }}</span>
-          <span class="block text-[13px] text-danger">Profil &amp; keluar</span>
+          <span class="block text-sm font-semibold">Mode Tamu</span>
+          <span class="block text-[13px] text-muted">Riwayat di browser ini</span>
         </span>
-      </RouterLink>
+      </div>
     </aside>
 
     <!-- Main -->

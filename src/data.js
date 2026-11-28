@@ -2,15 +2,6 @@ import { reactive } from 'vue'
 
 // Sample data matching the design. Replace with API calls to the cloud server.
 
-export const user = {
-  name: 'Budi Santoso',
-  initials: 'BS',
-  email: 'budi.santoso@email.com',
-  phone: '0812-3456-7890',
-  location: 'Malang, Jawa Timur',
-  joined: 'Okt 2026',
-}
-
 export const detections = [
   { id: 24, plant: 'Tomat', result: 'Early Blight', slug: 'early-blight', healthy: false, confidence: 94, date: '20 Nov 2026, 09.14', leaf: '#7A6A2A', duration: '3,2 detik', others: [['Late Blight', 4], ['Septoria Leaf Spot', 2]] },
   { id: 23, plant: 'Cabai', result: 'Sehat', healthy: true, confidence: 97, date: '18 Nov 2026, 16.40', leaf: '#5F9E33', duration: '2,8 detik', others: [['Bercak Daun Cercospora', 2], ['Virus Kuning', 1]] },
@@ -162,7 +153,7 @@ export const weeklyDetections = [
 ] // [hari, total, sakit]
 
 export const adminUsers = [
-  { id: 1, name: 'Budi Santoso', email: 'budi.santoso@email.com', location: 'Malang', detections: 24, joined: 'Okt 2026', active: true },
+  { id: 1, name: 'Pengguna Contoh', email: 'contoh@email.com', location: 'Malang', detections: 24, joined: 'Okt 2026', active: true },
   { id: 2, name: 'Siti Rahma', email: 'siti.rahma@email.com', location: 'Bogor', detections: 57, joined: 'Agu 2026', active: true },
   { id: 3, name: 'Agus Wijaya', email: 'agus.w@email.com', location: 'Brebes', detections: 112, joined: 'Mei 2026', active: true },
   { id: 4, name: 'Dewi Lestari', email: 'dewi.lestari@email.com', location: 'Lembang', detections: 9, joined: 'Nov 2026', active: true },

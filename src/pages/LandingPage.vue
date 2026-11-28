@@ -8,7 +8,7 @@ import { scroll } from 'motion-v'
 import { reduce } from '../motion'
 
 const links = [['Fitur', '#fitur'], ['Cara Kerja', '#cara-kerja'], ['Deteksi', '#deteksi'], ['Cloud', '#cloud'], ['Riwayat', '#riwayat']]
-const stats = [['< 5 dtk', 'Waktu analisis per foto'], ['Laptop & HP', 'Akses lewat browser'], ['0 instalasi', 'Model AI berjalan di cloud'], ['Tersimpan', 'Riwayat deteksi per akun']]
+const stats = [['Tanpa akun', 'Langsung mulai sebagai tamu'], ['Laptop & HP', 'Akses lewat browser'], ['0 instalasi', 'Analisis lewat server'], ['Lokal', 'Riwayat di browser ini']]
 const features = [
   ['upload', 'Deteksi Tanaman', 'Unggah foto daun dari galeri atau kamera untuk dianalisis.'],
   ['cpu', 'Model AI', 'Image classification mengenali tanaman sehat atau jenis penyakitnya, lengkap dengan confidence score.'],
@@ -17,17 +17,17 @@ const features = [
 ]
 const steps = [
   ['Buka Website', 'Akses PlantCare AI dari laptop atau smartphone.'],
-  ['Login / Registrasi', 'Buat akun agar hasil deteksi tersimpan.'],
+  ['Mulai sebagai tamu', 'Tidak perlu membuat akun untuk mendeteksi.'],
   ['Unggah Foto Daun', 'Gambar dikirim ke server melalui website.'],
   ['Diproses di Cloud', 'Cloud server menjalankan image classification.'],
   ['Hasil Deteksi', 'Prediksi penyakit, informasi, dan rekomendasi.'],
-  ['Tersimpan di Riwayat', 'Lihat kembali pemeriksaan sebelumnya kapan saja.'],
+  ['Tersimpan di Riwayat', 'Lihat kembali hasil pada browser yang sama.'],
 ]
 const cloud = [
   ['globe', 'Cloud Hosting', 'Menjalankan dan menampilkan website.'],
   ['server', 'Cloud Server', 'Memproses permintaan dan menghubungkan frontend dengan model AI.'],
-  ['db', 'Cloud Database', 'Data akun, informasi penyakit, dan riwayat deteksi.'],
-  ['cloud', 'Cloud Storage', 'Menyimpan gambar daun yang diunggah.'],
+  ['db', 'Data Penyakit', 'Informasi penyakit contoh tersedia di website.'],
+  ['cloud', 'Penyimpanan Browser', 'Foto dan hasil tersimpan di browser perangkat ini.'],
   ['cpu', 'Cloud AI Processing', 'Menjalankan model untuk menghasilkan prediksi.'],
 ]
 const orbit = [
@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
       <div class="hidden gap-9 text-[15px] font-medium md:flex">
         <a v-for="[label, href] in links" :key="href" :href="href" class="transition-colors hover:text-leaf" :class="active === href && 'text-leaf'" :aria-current="active === href ? 'location' : undefined">{{ label }}</a>
       </div>
-      <RouterLink to="/masuk" class="btn-dark !pr-2.5">Masuk <span class="grid size-7 place-items-center rounded-full bg-lime text-dark"><Icon name="chevron" :size="14" /></span></RouterLink>
+      <RouterLink to="/dashboard" class="btn-dark !pr-2.5">Mulai sebagai Tamu <span class="grid size-7 place-items-center rounded-full bg-lime text-dark"><Icon name="chevron" :size="14" /></span></RouterLink>
     </nav>
   </header>
 
@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
         <span class="tag w-fit rounded-lg border border-lime-border bg-lime-soft px-3 py-1">Deteksi penyakit tanaman berbasis AI</span>
         <h1 class="text-[clamp(36px,5vw,56px)] leading-[1.14] font-bold tracking-tight">Kenali Penyakit<br />Tanaman dari<br /><span class="text-leaf">Foto Daun</span></h1>
         <span class="h-1.5 w-72 rounded bg-lime/60" />
-        <p class="max-w-[520px] text-[17px] leading-7 text-muted">Unggah foto daun, dan model AI di server cloud menganalisis bercak, warna, dan bentuknya. Kamu mendapat nama penyakit, tingkat keyakinan, dan saran penanganan awal dalam hitungan detik.</p>
+        <p class="max-w-[520px] text-[17px] leading-7 text-muted">Unggah foto daun untuk mendapat identifikasi awal dan saran penanganan. Tidak perlu akun; hasil tersimpan di browser perangkat ini.</p>
         <div class="flex flex-wrap gap-3">
           <RouterLink to="/deteksi" class="btn-dark !h-[52px] !pr-3">Coba Deteksi <span class="grid size-7 place-items-center rounded-full bg-lime text-dark"><Icon name="chevron" :size="14" /></span></RouterLink>
           <a href="#cara-kerja" class="btn-ghost !h-[52px] !pr-3">Lihat Cara Kerja <span class="grid size-7 place-items-center rounded-full border-[1.5px] border-lime text-leaf"><Icon name="chevron" :size="14" /></span></a>
@@ -193,7 +193,7 @@ onBeforeUnmount(() => {
               <span class="grid size-9 shrink-0 place-items-center rounded-full bg-lime text-dark"><Icon name="bulb" :size="18" /></span>
               <p><strong>Rekomendasi awal</strong><br />Pangkas daun yang terinfeksi, hindari menyiram dari atas daun, dan jaga jarak tanam agar sirkulasi udara baik.</p>
             </div>
-            <RouterLink to="/daftar" class="btn-dark w-fit">Daftar untuk menyimpan hasil</RouterLink>
+            <RouterLink to="/deteksi" class="btn-dark w-fit">Coba deteksi sungguhan</RouterLink>
           </div>
         </div>
       </div>
@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
       <span class="tag">Penerapan Cloud Computing</span>
       <div class="flex flex-wrap items-end justify-between gap-6">
         <h2 class="mt-2 text-[clamp(28px,3.4vw,38px)] font-bold">Lima Komponen Cloud</h2>
-        <p class="max-w-[380px] leading-[26px] text-muted">Pengolahan gambar, penyimpanan data, dan akun berjalan online.</p>
+        <p class="max-w-[380px] leading-[26px] text-muted">Analisis gambar memakai server; riwayat disimpan di browser pengguna.</p>
       </div>
       </div>
       <div v-reveal="100" class="mt-8 grid overflow-hidden rounded-[22px] bg-dark text-white sm:grid-cols-2 lg:grid-cols-5">
@@ -252,9 +252,9 @@ onBeforeUnmount(() => {
       <div v-reveal class="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-lime-border bg-lime-soft px-6 py-5">
         <div class="flex items-center gap-3.5">
           <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-lime text-dark"><Icon name="shield" :size="22" /></span>
-          <div><strong>Siap memeriksa kesehatan tanamanmu?</strong><br /><span class="text-sm text-muted">Daftar gratis dan simpan semua hasil deteksi.</span></div>
+          <div><strong>Siap memeriksa kesehatan tanamanmu?</strong><br /><span class="text-sm text-muted">Mulai tanpa akun. Hasil tersimpan di browser ini.</span></div>
         </div>
-        <RouterLink to="/daftar" class="btn-dark !pr-2.5">Daftar Sekarang <span class="grid size-7 place-items-center rounded-full bg-lime text-dark"><Icon name="chevron" :size="14" /></span></RouterLink>
+        <RouterLink to="/deteksi" class="btn-dark !pr-2.5">Mulai Deteksi <span class="grid size-7 place-items-center rounded-full bg-lime text-dark"><Icon name="chevron" :size="14" /></span></RouterLink>
       </div>
     </div>
   </main>
